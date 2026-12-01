@@ -1,3 +1,24 @@
+## V6 — Paste a new passage and claim (experimental hybrid)
+
+[Open the V6 no-Google-Drive Colab](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_V6_New_Evidence_No_Drive.ipynb)
+
+V6 accepts a **new evidence paragraph** and **one atomic scientific claim**. It uses two *independent* Qwen 2.5 1.5B extractions (one for claim, one for evidence), checks extracted values and quotations against their source strings, compares material/property/synthesis route/frequency and result, and returns a verdict with a **verbatim quote plus character offsets** in the supplied evidence. It does not use the 11 hand-curated facts as evidence, and it never needs a Google Drive mount or automatic file download.
+
+Run the CPU-only control and tests without loading a model:
+
+```bash
+python -m unittest discover -s tests -v
+python -m mechverify.v6_pair --demo
+```
+
+To test **real Qwen inference** after installing `transformers`, `torch`, and `accelerate`:
+
+```bash
+python -m mechverify.v6_pair --qwen --claim "For TFPPy-PDA synthesized via the COP-to-COF route, the BET surface area was 150 m2/g." --evidence "For TFPPy-PDA synthesized via the COP-to-COF route, the measured BET surface area was approximately 850 m2/g."
+```
+
+**Measured:** The local deterministic regression suite passed 14/14 tests, using mock extraction data and illustrative text. **Real Qwen end-to-end accuracy has not yet been measured.** The excerpt is an illustrative paraphrase, not a publisher-verified verbatim passage. One passage/atomic claim only; comparisons for pressure, temperature, strain, frequency ranges, duration, and multi-result paragraphs need additional work. Exact quote presence is **not** proof that a paper really supports a claim or that the excerpt is authentic. New blind benchmark cases are required.
+
 # MechVerify · COF Mechanosynthesis Pilot
 
 **A reproducible starter project for evaluating whether AI-generated explanations of mechanochemical COF synthesis are supported by experimental evidence.**
