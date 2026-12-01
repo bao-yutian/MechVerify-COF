@@ -190,4 +190,4 @@ Do **not** claim an accuracy improvement until a real LLM experiment on a suffic
 
 ## Chinese quick guide
 
-See `PILOT_STATUS_CN.md` for a concise Chinese project overview and GitHub upload instructions. Open `data/pilot_cases_for_review.csv` to review and annotate all 15 pilot cases in Excel or Google Sheets.
+See [the initial pilot overview](PILOT_STATUS.md) for project background and [the running guide](RUNNING.md) for setup instructions. Open `data/pilot_cases_for_review.csv` to review and annotate all 15 pilot cases in Excel or Google Sheets.
