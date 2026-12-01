@@ -65,6 +65,25 @@ The Qwen run requires transformers, accelerate and torch, downloads model weight
 
 Only SUPPORTED, CONTRADICTED and INSUFFICIENT are scientific labels. EXTRACTION_ERROR and NOT_IMPLEMENTED represent technical coverage limits and are included in the overall denominator. This remains a 15-case development-set diagnostic. H-02 needs annotation review; U-paper evidence is abstract-only; a held-out paper-level experiment is still required.
 
+## V5 — traceable claim-grounding control (CPU only)
+
+V5 is now implemented in `mechverify/v5.py` with an easy no-Drive notebook:
+
+[Open V5 in Colab](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_V5_CPU_No_Drive.ipynb)
+
+Run locally from a cloned checkout:
+
+~~~bash
+python -m unittest discover -s tests -v
+python -m mechverify.v5 --show-extractions
+~~~
+
+It uses only the raw scientific claim, the paper ID and the manually curated evidence records; it never consults the human `structured_claim` or gold label for a decision. It reports exact character spans for the material, property, conditions and value, rejects unknown materials, matches COP-to-COF vs de novo routes, detects out-of-scope frequencies, and handles `INSUFFICIENT` separately from `NOT_IMPLEMENTED`.
+
+**Measured during local development:** 15/15 claims covered, 14/15 provisional labels matched (93.3%); excluding the disputed H-02 annotation, 14/14 matched. **This is not independent AI accuracy.** The extraction here is *deterministic and handcrafted*, tailored to these development examples, and does not run Qwen. H-02's source phrase 'completed within 45 min' does not exclude completion at 5 min. The U-paper cases currently rely on abstract-level evidence. Run the checks in GitHub/Colab to verify them on your runtime.
+
+**Next scientific milestone:** Evaluate an actual hybrid LLM extractor with strict grounding validation on new, paper-held-out claims and independently reviewed evidence. Do not represent the V5 control result as an LLM performance improvement.
+
 ## Why this matters
 
 Mechanical milling conditions do not map trivially to molecular forces; faster bond formation does not guarantee improved crystallinity. We test claims that confuse **reaction progress**, **crystallinity**, **route comparisons**, and **untested milling parameters**.
