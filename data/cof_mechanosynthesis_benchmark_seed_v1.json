@@ -1,0 +1,277 @@
+{
+  "dataset_id": "cof_mechanosynthesis_seed_v1",
+  "created_utc": "2026-12-01",
+  "focus": "COF framework formation under mechanically activated synthesis, with separate tracking of related post-synthetic steps",
+  "dataset_role": "candidate_evidence_annotation_not_a_blind_test",
+  "existing_development_papers_excluded": [
+    "10.1002/anie.202404539",
+    "10.1039/D5MR00161G",
+    "10.1021/acsmaterialslett.6c00282"
+  ],
+  "annotation_policy": {
+    "labels": "All candidate claims below have provisional_label=SUPPORTED against their cited publication statements, not externally validated gold truth.",
+    "review": "Every claim requires expert check before inclusion in any benchmark test set.",
+    "holdout_warning": "Do not tune extractor/verifier on these records and later report performance on them as independent held-out accuracy.",
+    "copyright": "Source anchors are brief excerpts, not the article full text. Use source URLs and locators to inspect complete context.",
+    "scientific_scope": "Author-proposed mechanisms are labeled explicitly as interpretations; study-specific conditions must not be generalized.",
+    "error_probe": "future_error_probe identifies a potential adversarial test type; no contradicted/insufficient derivative labels have yet been authored."
+  },
+  "papers": [
+    {
+      "id": "P01",
+      "doi": "10.1021/ja4017842",
+      "year": 2013,
+      "first_author": "Biswal",
+      "title": "Mechanochemical Synthesis of Chemically Stable Isoreticular Covalent Organic Frameworks",
+      "journal": "Journal of the American Chemical Society",
+      "url": "https://pubs.acs.org/doi/10.1021/ja4017842",
+      "source_used_url": "https://pubs.acs.org/doi/full/10.1021/ja4017842",
+      "access_reviewed": "publisher_abstract",
+      "focus": "solvent_free_grinding",
+      "source_limitations": "Main article not independently inspected in full; claims use publisher abstract only."
+    },
+    {
+      "id": "P02",
+      "doi": "10.1016/j.chempr.2021.04.012",
+      "year": 2021,
+      "first_author": "Emmerling",
+      "title": "In situ monitoring of mechanochemical covalent organic framework formation reveals templating effect of liquid additive",
+      "journal": "Chem",
+      "url": "https://doi.org/10.1016/j.chempr.2021.04.012",
+      "source_used_url": "https://epub.ub.uni-muenchen.de/97924/",
+      "access_reviewed": "university_repository_abstract",
+      "focus": "in_situ_monitoring_liquid_assisted_grinding",
+      "source_limitations": "The evidence is abstract-level; original figures, exact reaction conditions and SI have not been independently checked."
+    },
+    {
+      "id": "P03",
+      "doi": "10.1002/anie.202415454",
+      "year": 2025,
+      "first_author": "Chen",
+      "title": "Hydrogen-Bond-Regulated Mechanochemical Synthesis of Covalent Organic Frameworks: Cocrystal Precursor Strategy for Confined Assembly",
+      "journal": "Angewandte Chemie International Edition",
+      "url": "https://doi.org/10.1002/anie.202415454",
+      "source_used_url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.202415454",
+      "access_reviewed": "publisher_abstract",
+      "focus": "hydrogen_bonded_cocrystal_precursors",
+      "source_limitations": "Mechanistic findings are authors' interpretation reported in the abstract, not independently established physical causation."
+    },
+    {
+      "id": "P04",
+      "doi": "10.1039/D5GC01728A",
+      "year": 2025,
+      "first_author": "Nailwal",
+      "title": "Ambient mechanosynthesis of flexible two-dimensional covalent organic frameworks",
+      "journal": "Green Chemistry",
+      "url": "https://doi.org/10.1039/D5GC01728A",
+      "source_used_url": "https://www.researchgate.net/publication/392940024_Ambient_Mechanosynthesis_of_Flexible_Two-dimensional_Covalent_Organic_Frameworks",
+      "access_reviewed": "author_uploaded_full_text_text_view",
+      "focus": "flexible_imine_cof_ball_milling",
+      "source_limitations": "The accessible full-text rendering is author-uploaded; supplementary information and plots not independently checked."
+    },
+    {
+      "id": "P05",
+      "doi": "10.1039/D5SC04390E",
+      "year": 2025,
+      "first_author": "Gohari",
+      "title": "Mechanochemical synthesis of π-conjugated naphthotetrathiophene-based covalent organic frameworks and their post-modification via the Doebner reaction",
+      "journal": "Chemical Science",
+      "url": "https://doi.org/10.1039/D5SC04390E",
+      "source_used_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421326/",
+      "access_reviewed": "open_access_full_html",
+      "focus": "mechanochemical_conjugated_cof_and_separate_postmodification",
+      "source_limitations": "Full article HTML inspected; supporting information not independently verified. Distinguish mechanochemical formation from thermal/microwave post-modification."
+    }
+  ],
+  "claims": [
+    {
+      "id": "P01-C01",
+      "paper_id": "P01",
+      "claim": "Biswal and co-workers prepared three isoreticular COFs by solvent-free mechanochemical grinding at room temperature.",
+      "basis": "reported_observation",
+      "source_locator": "Abstract, opening sentence",
+      "anchor": "Three thermally and chemically stable isoreticular covalent organic frameworks",
+      "evidence_paraphrase": "The authors reported room-temperature solvent-free grinding to synthesize three chemically stable isoreticular COFs.",
+      "conditions": {
+        "process": "solvent_free_mechanochemical_grinding",
+        "temperature": "room_temperature",
+        "scope": "three_isoreticular_COFS"
+      },
+      "future_error_probe": "synthesis_method_mixup",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "publisher_abstract"
+    },
+    {
+      "id": "P01-C02",
+      "paper_id": "P01",
+      "claim": "Mechanochemically produced TpPa-2 was reported to resist treatment in 9 N aqueous NaOH.",
+      "basis": "reported_observation",
+      "source_locator": "Abstract, chemical-stability comparison",
+      "anchor": "TpPa-2 (MC) in 9 N NaOH",
+      "evidence_paraphrase": "The authors describe chemical stability of mechanically prepared TpPa-2 when exposed to 9 N NaOH, without claiming this holds for every COF.",
+      "conditions": {
+        "material": "TpPa-2 (MC)",
+        "process": "mechanochemical_grinding",
+        "reagent": "NaOH",
+        "normality": 9
+      },
+      "future_error_probe": "material_and_condition_swap",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "publisher_abstract"
+    },
+    {
+      "id": "P02-C01",
+      "paper_id": "P02",
+      "claim": "Emmerling and co-workers used both in situ X-ray powder diffraction and Raman spectroscopy to monitor mechanochemical formation of imine COFs.",
+      "basis": "reported_observation",
+      "source_locator": "University-hosted article abstract, second sentence",
+      "anchor": "in situ X-ray powder diffraction and Raman spectroscopy",
+      "evidence_paraphrase": "The article reports complementary in situ XRPD and Raman measurements, used to detect intermediate species during imine COF formation.",
+      "conditions": {
+        "process": "mechanochemical_imine_COF_synthesis",
+        "measurement": [
+          "in_situ_XRPD",
+          "Raman_spectroscopy"
+        ]
+      },
+      "future_error_probe": "measurement_method_fabrication",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "university_repository_abstract"
+    },
+    {
+      "id": "P02-C02",
+      "paper_id": "P02",
+      "claim": "The study reports that scandium triflate affects mechanochemical imine-COF formation kinetics and yields materials with crystallinity and porosity comparable to solvothermal products.",
+      "basis": "reported_observation_with_authors_interpretation",
+      "source_locator": "University-hosted article abstract, closing sentences",
+      "anchor": "catalyst scandium triflate is instrumental in directing the reaction kinetics",
+      "evidence_paraphrase": "According to the abstract, a solid scandium-triflate catalyst influenced the observed reaction pathway and produced COFs with crystallinity and porosity comparable with solvothermal synthesis.",
+      "conditions": {
+        "catalyst": "scandium_triflate",
+        "process": "mechanochemical_imine_COF_synthesis"
+      },
+      "future_error_probe": "catalyst_causality_overclaim",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "university_repository_abstract"
+    },
+    {
+      "id": "P03-C01",
+      "paper_id": "P03",
+      "claim": "Chen and co-workers developed a one-pot, two-step mechanochemical synthesis of 2D imine COFs using a cocrystal precursor strategy.",
+      "basis": "reported_observation",
+      "source_locator": "Publisher abstract, first half",
+      "anchor": "one-pot two-step mechanochemical cocrystal precursor synthetic strategy",
+      "evidence_paraphrase": "The reported synthesis method preorganizes components through a cocrystal precursor before forming the 2D imine COF framework.",
+      "conditions": {
+        "process": "one_pot_two_step_mechanochemistry",
+        "precursor": "cocrystal",
+        "product": "2D_imine_COF"
+      },
+      "future_error_probe": "single_step_vs_two_step_confusion",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "publisher_abstract"
+    },
+    {
+      "id": "P03-C02",
+      "paper_id": "P03",
+      "claim": "The authors propose that a TAPT–PTSA hydrogen-bond network regulates ordered COF assembly and that TAPT amine protonation helps control imine condensation sequence.",
+      "basis": "authors_mechanistic_interpretation",
+      "source_locator": "Publisher abstract, mechanism sentences",
+      "anchor": "protonation degree of TAPT amines",
+      "evidence_paraphrase": "The publisher abstract attributes organized COF assembly to hydrogen-bonding of TAPT with PTSA and to the protonation-dependent directionality of amine condensation.",
+      "conditions": {
+        "precursors": [
+          "TAPT",
+          "PTSA"
+        ],
+        "process": "hydrogen_bond_regulated_mechanosynthesis"
+      },
+      "future_error_probe": "mechanistic_inference_as_direct_measurement",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "publisher_abstract"
+    },
+    {
+      "id": "P04-C01",
+      "paper_id": "P04",
+      "claim": "Nailwal and co-workers report ball-milling synthesis of sixteen flexible triazine-cored Schiff-base 2D COFs, including five previously unreported COFs.",
+      "basis": "reported_observation",
+      "source_locator": "Article abstract and introduction; synthesis-library overview",
+      "anchor": "Sixteen distinct triazine-cored Schiff-base COFs",
+      "evidence_paraphrase": "The paper describes the ambient mechanochemical preparation of 16 different flexible 2D COFs; five are described as new.",
+      "conditions": {
+        "process": "ambient_ball_milling",
+        "framework": "triazine_cored_Schiff_base_2D_COFs",
+        "number_COFS": 16,
+        "novel_COFS": 5
+      },
+      "future_error_probe": "quantitative_count_hallucination",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "author_uploaded_full_text_text_view"
+    },
+    {
+      "id": "P04-C02",
+      "paper_id": "P04",
+      "claim": "In a model imine-exchange scrambling experiment, a new imine product was detected by proton NMR after five minutes of ball milling with catalytic acetic acid.",
+      "basis": "reported_observation",
+      "source_locator": "Results and discussion, scrambling experiment; Fig. 3a-b",
+      "anchor": "after only 5 minutes of ball-milling",
+      "evidence_paraphrase": "In a molecular-model scrambling experiment, a 3.8 ppm NMR resonance attributable to exchanged imine product emerged after 5 min of milling in the presence of acetic acid.",
+      "conditions": {
+        "experiment": "model_imine_scrambling_not_bulk_COF_synthesis",
+        "time_min": 5,
+        "catalyst": "acetic_acid",
+        "measurement": "solution_1H_NMR"
+      },
+      "future_error_probe": "model_reaction_vs_framework_synthesis_confusion",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "author_uploaded_full_text_text_view"
+    },
+    {
+      "id": "P05-C01",
+      "paper_id": "P05",
+      "claim": "Gohari and co-workers used mechanochemistry to synthesize conjugated COFs from both 2TTN and 3TTN isomeric tetradentate aldehyde nodes.",
+      "basis": "reported_observation",
+      "source_locator": "Abstract and mechanochemical synthesis of isomeric COFs section",
+      "anchor": "naphthotetrathiophenetetracarbaldehydes 2TTN and 3TTN",
+      "evidence_paraphrase": "The study reports mechanochemical synthesis routes for conjugated COFs based on two related naphthotetrathiophene tetracarbaldehyde node isomers.",
+      "conditions": {
+        "process": "mechanochemical_COF_synthesis",
+        "nodes": [
+          "2TTN",
+          "3TTN"
+        ]
+      },
+      "future_error_probe": "node_isomer_confusion",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "open_access_full_html"
+    },
+    {
+      "id": "P05-C02",
+      "paper_id": "P05",
+      "claim": "Post-synthetic conversion of imine-linked 2TTN-COF2 into quinoline-linked 2TTN-COF2-Q by a Doebner reaction reduced the optical band gap by approximately 0.4 eV; this modification was a separate step from the initial mechanochemical COF synthesis.",
+      "basis": "reported_observation",
+      "source_locator": "Introduction, postmodification section and conclusions; Scheme 3",
+      "anchor": "reducing the band gap of the COF by about 0.4 eV",
+      "evidence_paraphrase": "The paper separately describes mechanochemical COF construction and the subsequent Doebner-linkage conversion, reporting about a 0.4 eV band-gap reduction after postmodification.",
+      "conditions": {
+        "process": "post_synthetic_Doebner_modification",
+        "starting_material": "2TTN-COF2",
+        "product": "2TTN-COF2-Q",
+        "band_gap_change_ev": -0.4
+      },
+      "future_error_probe": "postmodification_misattributed_to_ball_milling",
+      "provisional_label": "SUPPORTED",
+      "annotation_status": "PENDING_DOMAIN_REVIEW",
+      "document_quote_level": "open_access_full_html"
+    }
+  ]
+}
