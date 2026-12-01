@@ -37,6 +37,15 @@ class PaperAuditTests(unittest.TestCase):
             self.assertEqual(result[arm]["label"], "EXTRACTION_ERROR")
         self.assertEqual(result["B"], result["D"])
 
+    def test_external_supported_label_is_not_a_valid_judgment(self):
+        # Abbreviated reproduction of the Doebner development run.
+        raw = "**JSON:**\\n\\n```json\\n{\"reason\":\"Conductivity increased.\"}\\n```\\n\\n**Label:** SUPPORTED"
+        out = compare("Doebner conversion increased the optical band gap.", "demo",
+                      [{"passage_id": "p1", "text": "Iodine doping increased conductivity."}],
+                      lambda *_: {"parse_error": "invalid JSON", "raw_model_response": raw})
+        self.assertEqual(out["B"]["label"], "EXTRACTION_ERROR")
+        self.assertEqual(out["B"]["raw_model_response"], raw)
+
     def test_dead_link(self):
         def missing(url): raise OSError()
         rows,attempts=get_paper('10.1234/example',missing)
