@@ -1,3 +1,20 @@
+## V7 — Mechanochemistry Literature Scout (first milestone)
+
+**Goal:** search new mechanochemistry papers by topic and get explainable reading suggestions.
+
+[Open the V7 Colab — No Drive, No Qwen download](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_V7_Literature_Scout.ipynb)
+
+Run from a cloned checkout:
+
+```bash
+python -m unittest tests.test_v7_scout -v
+python -m mechverify.v7_scout --query "mechanochemical synthesis covalent organic frameworks" --since 2022 --limit 12
+```
+
+The tool searches **live OpenAlex metadata**, reconstructs abstracts when available, provides DOI and open-access URLs, and ranks matches with transparent keyword heuristics. Records are explicitly labeled `ABSTRACT_ONLY` or `METADATA_ONLY`; they are **not** reported as papers read in full. Ranking measures topic relevance, *not* scientific quality. A free OpenAlex API key may be useful for larger workloads (set `OPENALEX_API_KEY` in environment); browser-free anonymous queries have smaller limits.
+
+**Not yet implemented:** DOI/webpage/PDF full-text ingestion, Qwen scientific reading, paper-section citations, semantic ranking, automatic claim audit across a corpus, or independent recommendation evaluation. No live scientific reading or publication-quality recommendations should be inferred from the existence of this code. The 7 isolated V7 tests use mocked metadata and do not exercise a live OpenAlex connection; run the notebook to check that workflow.
+
 ## V6 — Paste a new passage and claim (experimental hybrid)
 
 [Open the V6 no-Google-Drive Colab](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_V6_New_Evidence_No_Drive.ipynb)
