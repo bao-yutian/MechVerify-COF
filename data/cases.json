@@ -33,7 +33,11 @@
     },
     "gold_label": "CONTRADICTED",
     "error_type": "numerical",
-    "review_status": "pilot_checked_against_main_text"
+    "review_status": "FIGURE_CHECKED_PENDING_INDEPENDENT_REVIEW",
+    "paper_locator": "Fig. 3a; blue reaction-conversion series at 25 Hz (left axis)",
+    "paper_evidence_url": "https://pure-oai.bham.ac.uk/ws/portalfiles/portal/256783144/Angew_Chem_Int_Ed_-_2024_-_Hamzehpoor_-_Mechanochemical_Synthesis_of_Boroxine_linked_Covalent_Organic_Frameworks.pdf",
+    "text_packet_label": "INSUFFICIENT",
+    "annotation_rationale": "At about five minutes the plotted conversion is distinctly below completion. The sentence giving only an upper bound cannot establish this. The legacy text packet omits the plotted observation."
   },
   {
     "id": "H-03",

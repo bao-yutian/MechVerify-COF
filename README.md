@@ -1,16 +1,31 @@
-## COF-only scientific auditor benchmark — first five papers / ten provisional claims (2026-12-01)
+# MechVerify-COF
 
-**Scope is strictly mechanochemical COF synthesis and closely related in-paper mechanism/characterization; not generic mechanochemistry.** A new, independent literature-annotation seed is in [data/cof_mechanosynthesis_benchmark_seed_v1.json](data/cof_mechanosynthesis_benchmark_seed_v1.json).
+MechVerify checks individual scientific claims about COF mechanosynthesis against traceable paper evidence. The [paper audit notebook](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_Paper_Audit.ipynb) accepts a DOI, an HTTPS article URL or a local PDF. Start with the retrieval cell to inspect the actual passages before loading Qwen. No Drive mount or automatic downloads of results.
 
-- **Five papers**, distinct from the existing Hamzehpoor/Brown/Uddin development papers (DOIs listed in the JSON).
-- **Ten candidate supported claims**, exactly two per paper, with paper DOI, source URL, locator, brief textual anchor, evidence paraphrase, material/synthesis context, evidence access scope, an intended error category and `PENDING_DOMAIN_REVIEW` for each.
-- The statements are **provisional**, not expert-approved benchmark gold labels. Publisher/university abstract-only items are flagged; later full-text/SI inspection may amend them.
-- The P04 imine-scrambling observation is a molecular-model experiment, **not** five-minute complete COF formation. The P05 Doebner bandgap result is **post-synthetic modification**, not proof that milling itself altered the bandgap.
-- Benchmark design: keep these as a documented source seed; generate incorrect and unsupported variants only after confirming the original evidence and label each variant with the reasoning and counterevidence. Set aside newly collected papers untouched before model tuning. Do not present fitting performance on these five papers as blind generalization.
+## Current experiment
 
-Review protocol for each provisional claim: open its cited source; check that the evidence is an actual observation or clearly labeled author interpretation; inspect the experimental scope and any SI/figures; verify amounts, routes, methods, kinetics versus structure, and the difference between model reactions and COF formation; approve or revise the annotation; only then assign a final benchmark label. At minimum collect a counterfactual contradictory version and an untested/out-of-scope version for each approved factual anchor, with independently justified labels. This seed intentionally does **not** pretend that these additional test cases have already been produced.
+The [development collection](data/benchmark_candidates.json) contains 36 candidates from five papers, with 12 provisional examples of each scientific label. Ten literature claims from the [original seed](data/cof_mechanosynthesis_benchmark_seed_v1.json) were checked and refined. Two additional reported BET measurements supply quantitative controls. Every constructed probe is marked. Independent domain review is pending. Short source anchors locate evidence; some need the surrounding sentence or table header to adjudicate the claim. Two additional DOIs are reserved before tuning. Their independent test cases and labels still need to be collected.
 
-The repository consistency test is `python -m unittest tests.test_cof_mechanosynthesis_seed -v`; it checks the JSON structure and source fields, **not the scientific correctness** of the claims.
+The notebook ranks paragraphs against a claim using lexical overlap weighted by inverse document frequency. It displays abstract/body status or PDF page number and keeps the retrieved inputs for the paired experiment. PDF text and HTML are whitespace-normalized. A citation offset indexes the displayed passage. Image-only plots, scanned PDFs, equations and complex tables require separate inspection. A PDF page can itself be an abstract. Retrieval failure has its own status.
+
+| Arm | Input and decision |
+| --- | --- |
+| A | Qwen receives the claim and paper identifier. |
+| B | Same Qwen receives the claim, identifier and up to three retrieved passages. |
+| C | Reuses B's judgment, verifies its decisive quote and checks verbatim anchors from two independent Qwen extractions. |
+| D | Reuses C's inputs and extractions and applies V6 scientific comparison to the cited passage. |
+
+B, C and D share retrieval results. C and D share the same model calls. An abstention in B is carried through C and D. A decisive but malformed answer can become an engineering error. Results record model revision, software versions, decoding settings, source, retrieved text and predictions. Macro F1 and accuracy include engineering failures as missed cases. Coverage counts all three scientific labels. A located quote can still be scientifically irrelevant, so its correctness needs separate annotation. Report reading level and abstentions alongside any score.
+
+## Reproduction
+
+```bash
+python -m pip install -r requirements-paper.txt
+python -m unittest discover -s tests -v
+python -m analysis.development_controls
+```
+
+See the [source review and technical report](analysis/paper_audit_review.md) and the [reproduced CPU controls](results/development_controls.json). The four-arm Colab run has no verified model results yet. The earlier 15 cases remain a historical development diagnostic. The current main tree has no raw V4 all-15 output.
 
 ## V7 — Mechanochemistry Literature Scout (first milestone)
 
@@ -27,7 +42,7 @@ python -m mechverify.v7_scout --query "mechanochemical synthesis covalent organi
 
 The tool searches **live OpenAlex metadata**, reconstructs abstracts when available, provides DOI and open-access URLs, and ranks matches with transparent keyword heuristics. Records are explicitly labeled `ABSTRACT_ONLY` or `METADATA_ONLY`; they are **not** reported as papers read in full. Ranking measures topic relevance, *not* scientific quality. A free OpenAlex API key may be useful for larger workloads (set `OPENALEX_API_KEY` in environment); browser-free anonymous queries have smaller limits.
 
-**Not yet implemented:** DOI/webpage/PDF full-text ingestion, Qwen scientific reading, paper-section citations, semantic ranking, automatic claim audit across a corpus, or independent recommendation evaluation. No live scientific reading or publication-quality recommendations should be inferred from the existence of this code. The 7 isolated V7 tests use mocked metadata and do not exercise a live OpenAlex connection; run the notebook to check that workflow.
+**Outside the V7 scout itself:** DOI/webpage/PDF full-text ingestion, Qwen scientific reading, paper-section citations, semantic ranking, automatic claim audit across a corpus, or independent recommendation evaluation. No live scientific reading or publication-quality recommendations should be inferred from the existence of this code. The 7 isolated V7 tests use mocked metadata and do not exercise a live OpenAlex connection; run the notebook to check that workflow.
 
 ## V6 — Paste a new passage and claim (experimental hybrid)
 
@@ -115,7 +130,7 @@ python -m mechverify.v4_qwen --replay results/v4_qwen.json --output results/v4_r
 
 The Qwen run requires transformers, accelerate and torch, downloads model weights into the Colab cloud VM, and does not require an API key. On each completed case it writes a checkpoint. A Colab runtime disconnect can still stop execution; the Drive-backed notebook preserves completed outputs.
 
-Only SUPPORTED, CONTRADICTED and INSUFFICIENT are scientific labels. EXTRACTION_ERROR and NOT_IMPLEMENTED represent technical coverage limits and are included in the overall denominator. This remains a 15-case development-set diagnostic. H-02 needs annotation review; U-paper evidence is abstract-only; a held-out paper-level experiment is still required.
+Only SUPPORTED, CONTRADICTED and INSUFFICIENT are scientific labels. EXTRACTION_ERROR and NOT_IMPLEMENTED represent technical coverage limits and are included in the overall denominator. This remains a 15-case development-set diagnostic. H-02 has a figure-based paper label and a separate text-packet label; U-paper evidence is abstract-only; a held-out paper-level experiment is still required.
 
 ## V5 — traceable claim-grounding control (CPU only)
 
@@ -132,7 +147,7 @@ python -m mechverify.v5 --show-extractions
 
 It uses only the raw scientific claim, the paper ID and the manually curated evidence records; it never consults the human `structured_claim` or gold label for a decision. It reports exact character spans for the material, property, conditions and value, rejects unknown materials, matches COP-to-COF vs de novo routes, detects out-of-scope frequencies, and handles `INSUFFICIENT` separately from `NOT_IMPLEMENTED`.
 
-**Measured during local development:** 15/15 claims covered, 14/15 provisional labels matched (93.3%); excluding the disputed H-02 annotation, 14/14 matched. **This is not independent AI accuracy.** The extraction here is *deterministic and handcrafted*, tailored to these development examples, and does not run Qwen. H-02's source phrase 'completed within 45 min' does not exclude completion at 5 min. The U-paper cases currently rely on abstract-level evidence. Run the checks in GitHub/Colab to verify them on your runtime.
+**Measured during local development:** 15/15 claims covered, 14/15 provisional labels matched (93.3%); excluding the disputed H-02 annotation, 14/14 matched. **This is not independent AI accuracy.** The extraction here is *deterministic and handcrafted*, tailored to these development examples, and does not run Qwen. Fig. 3a supports the paper-level H-02 contradiction. The text packet alone is insufficient because its source phrase 'completed within 45 min' does not exclude completion at 5 min. The U-paper cases currently rely on abstract-level evidence. Run the checks in GitHub/Colab to verify them on your runtime.
 
 **Next scientific milestone:** Evaluate an actual hybrid LLM extractor with strict grounding validation on new, paper-held-out claims and independently reviewed evidence. Do not represent the V5 control result as an LLM performance improvement.
 

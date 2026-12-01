@@ -220,11 +220,13 @@ def evaluate(cases: list[dict], facts: list[dict]) -> dict:
         "accuracy_excluding_disputed_H02": round(
             sum(x["predicted"] == x["gold_label"] for x in non_ambiguous)/len(non_ambiguous), 4
         ) if non_ambiguous else None,
+        "packet_agreement": sum(row["predicted"] == case.get("text_packet_label", case["gold_label"])
+                                for row, case in zip(rows, cases)) / len(rows) if rows else None,
         "prediction_counts": dict(Counter(x["predicted"] for x in rows)),
     }
     return {"version": "v5_deterministic_evidence_grounding_control",
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
-            "warning": "Development set only: handcrafted rules are not LLM evaluation. H-02 label disputed; U paper abstract only. No independent holdout.",
+            "warning": "Development set only: handcrafted rules are not LLM evaluation. H-02 paper label uses Fig. 3a, unavailable in the text packet; U paper abstract only. No independent holdout.",
             "summary": summary, "predictions": rows}
 
 
