@@ -1,3 +1,17 @@
+## COF-only scientific auditor benchmark — first five papers / ten provisional claims (2026-12-01)
+
+**Scope is strictly mechanochemical COF synthesis and closely related in-paper mechanism/characterization; not generic mechanochemistry.** A new, independent literature-annotation seed is in [data/cof_mechanosynthesis_benchmark_seed_v1.json](data/cof_mechanosynthesis_benchmark_seed_v1.json).
+
+- **Five papers**, distinct from the existing Hamzehpoor/Brown/Uddin development papers (DOIs listed in the JSON).
+- **Ten candidate supported claims**, exactly two per paper, with paper DOI, source URL, locator, brief textual anchor, evidence paraphrase, material/synthesis context, evidence access scope, an intended error category and `PENDING_DOMAIN_REVIEW` for each.
+- The statements are **provisional**, not expert-approved benchmark gold labels. Publisher/university abstract-only items are flagged; later full-text/SI inspection may amend them.
+- The P04 imine-scrambling observation is a molecular-model experiment, **not** five-minute complete COF formation. The P05 Doebner bandgap result is **post-synthetic modification**, not proof that milling itself altered the bandgap.
+- Benchmark design: keep these as a documented source seed; generate incorrect and unsupported variants only after confirming the original evidence and label each variant with the reasoning and counterevidence. Set aside newly collected papers untouched before model tuning. Do not present fitting performance on these five papers as blind generalization.
+
+Review protocol for each provisional claim: open its cited source; check that the evidence is an actual observation or clearly labeled author interpretation; inspect the experimental scope and any SI/figures; verify amounts, routes, methods, kinetics versus structure, and the difference between model reactions and COF formation; approve or revise the annotation; only then assign a final benchmark label. At minimum collect a counterfactual contradictory version and an untested/out-of-scope version for each approved factual anchor, with independently justified labels. This seed intentionally does **not** pretend that these additional test cases have already been produced.
+
+The repository consistency test is `python -m unittest tests.test_cof_mechanosynthesis_seed -v`; it checks the JSON structure and source fields, **not the scientific correctness** of the claims.
+
 ## V7 — Mechanochemistry Literature Scout (first milestone)
 
 **Goal:** search new mechanochemistry papers by topic and get explainable reading suggestions.
