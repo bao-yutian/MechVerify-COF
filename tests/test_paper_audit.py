@@ -27,6 +27,16 @@ class PaperAuditTests(unittest.TestCase):
         rows,_=get_paper('https://journal.edu/p',lambda u:(u,b'<h2>Abstract</h2><p>A.</p>'))
         self.assertEqual(rows[0]['level'],'ABSTRACT_ONLY')
 
+    def test_failed_judgments_preserve_output_without_rerunning_c_or_d(self):
+        outputs = iter([{"label": "UNCERTAIN"}, {"parse_error": "invalid", "raw_model_response": "Free text"}])
+        result = compare("test", "demo", [{"passage_id": "p1", "text": "Evidence"}],
+                         lambda *_: next(outputs))
+        self.assertEqual(result["A"]["parsed_model_response"], {"label": "UNCERTAIN"})
+        self.assertEqual(result["B"]["raw_model_response"], "Free text")
+        for arm in "ABCD":
+            self.assertEqual(result[arm]["label"], "EXTRACTION_ERROR")
+        self.assertEqual(result["B"], result["D"])
+
     def test_dead_link(self):
         def missing(url): raise OSError()
         rows,attempts=get_paper('10.1234/example',missing)

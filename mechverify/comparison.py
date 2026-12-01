@@ -15,8 +15,12 @@ def judge(generate, claim, doi, passages=None):
     if passages is not None:
         payload["passages"] = [dict(passage_id=p["passage_id"], text=p["text"]) for p in passages]
     out = generate(JUDGE, json.dumps(payload, ensure_ascii=False))
-    if not isinstance(out, dict) or out.get("label") not in tuple(LABELS):
-        return dict(label="EXTRACTION_ERROR", reason="Invalid judgment JSON or class")
+    if isinstance(out, dict) and "parse_error" in out and "raw_model_response" in out:
+        return dict(label="EXTRACTION_ERROR", reason="Judgment was not valid JSON",
+                    raw_model_response=out["raw_model_response"])
+    if not isinstance(out, dict) or out.get("label") not in LABELS:
+        return dict(label="EXTRACTION_ERROR", reason="Expected a JSON object with an allowed label",
+                    parsed_model_response=out)
     return out
 
 
