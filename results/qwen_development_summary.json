@@ -1,0 +1,309 @@
+{
+  "metrics": {
+    "A": {
+      "n": 36,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.2070393374741201,
+      "coverage": 1,
+      "insufficient_recall": 0,
+      "errors": {}
+    },
+    "B": {
+      "n": 36,
+      "accuracy": 0.19444444444444445,
+      "macro_f1": 0.1414141414141414,
+      "coverage": 0.5833333333333334,
+      "insufficient_recall": 0,
+      "errors": {
+        "RETRIEVAL_ERROR": 15
+      }
+    },
+    "C": {
+      "n": 36,
+      "accuracy": 0,
+      "macro_f1": 0,
+      "coverage": 0,
+      "insufficient_recall": 0,
+      "errors": {
+        "EXTRACTION_ERROR": 21,
+        "RETRIEVAL_ERROR": 15
+      }
+    },
+    "D": {
+      "n": 36,
+      "accuracy": 0,
+      "macro_f1": 0,
+      "coverage": 0,
+      "insufficient_recall": 0,
+      "errors": {
+        "EXTRACTION_ERROR": 21,
+        "RETRIEVAL_ERROR": 15
+      }
+    }
+  },
+  "cases": {
+    "P01-C01-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P01-C01-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P01-C01-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P01-C02-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P01-C02-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P01-C02-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P02-C01-S": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-C01-C": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-C01-I": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-C02-S": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-C02-C": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-C02-I": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P03-C01-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P03-C01-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P03-C01-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P03-C02-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P03-C02-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P03-C02-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P04-C01-S": {
+      "A": "SUPPORTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P04-C01-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P04-C01-I": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P04-C02-S": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P04-C02-C": {
+      "A": "SUPPORTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P04-C02-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C01-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C01-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C01-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C02-S": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C02-C": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P05-C02-I": {
+      "A": "CONTRADICTED",
+      "B": "CONTRADICTED",
+      "C": "EXTRACTION_ERROR",
+      "D": "EXTRACTION_ERROR"
+    },
+    "P02-T01-S": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-T01-C": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-T01-I": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-T02-S": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-T02-C": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    },
+    "P02-T02-I": {
+      "A": "CONTRADICTED",
+      "B": "RETRIEVAL_ERROR",
+      "C": "RETRIEVAL_ERROR",
+      "D": "RETRIEVAL_ERROR"
+    }
+  },
+  "bet": {
+    "swapped": {
+      "qwen": {
+        "label": "CONTRADICTED",
+        "reason": "The claim states that Mechanochemical COF-LZU1 prepared with scandium triflate has a reported BET surface area of 757 m²/g, but the table shows a different value for this sample.",
+        "quote": "Mechanochemical material | catalyst | BET area (m²/g)\nCOF-LZU1 | AcOH | 757\nCOF-LZU1 | Sc(OTf)3 | 1097\nTbBd-COF | AcOH | 167\nTbBd-COF | Sc(OTf)3 | 799",
+        "passage_id": "table1"
+      },
+      "lookup": "CONTRADICTED"
+    },
+    "matched": {
+      "qwen": {
+        "label": "CONTRADICTED",
+        "reason": "The claim states that Mechanochemical COF-LZU1 prepared with scandium triflate has a reported BET surface area of 1097 m²/g, but the table shows a different value for this sample.",
+        "quote": "Mechanochemical material | catalyst | BET area (m²/g)\nCOF-LZU1 | AcOH | 757\nCOF-LZU1 | Sc(OTf)3 | 1097\nTbBd-COF | AcOH | 167\nTbBd-COF | Sc(OTf)3 | 799",
+        "passage_id": "table1"
+      },
+      "lookup": "SUPPORTED"
+    }
+  },
+  "evidence_levels": {
+    "10.1016/j.chempr.2021.04.012": {},
+    "10.1002/anie.202415454": {
+      "ABSTRACT_ONLY": 10
+    },
+    "10.1039/D5GC01728A": {
+      "ABSTRACT_ONLY": 3
+    },
+    "10.1021/ja4017842": {
+      "ABSTRACT_ONLY": 6
+    },
+    "10.1039/D5SC04390E": {
+      "ABSTRACT_ONLY": 4,
+      "BODY_TEXT": 14
+    }
+  },
+  "corrections": 0,
+  "regressions": 0,
+  "run_id": "47009328120",
+  "commit": "aa407f685c4471a0a1c7a803295ab9d276fe2a90",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "error_breakdown": {
+    "retrieval_failure": 15,
+    "missing_citation": 16,
+    "unanchored_slots": 5
+  },
+  "scope": "Five-paper development set, provisional labels."
+}
