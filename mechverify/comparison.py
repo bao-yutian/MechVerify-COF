@@ -1,5 +1,6 @@
 """Paired Qwen ablation on a frozen set of retrieved passages."""
 import json
+import re
 from collections import Counter
 from .core import LABELS
 from .v6_pair import SYSTEM_PROMPT, verify_pair
@@ -49,7 +50,23 @@ def judge_evidence_first(generate, claim, passage):
         check = "QUOTE_LOCATED"
     else:
         check = "MISSING_OR_INVALID_QUOTE"
-    return {"model_reply": reply, "citation_check": check}
+    report = {"model_reply": reply, "citation_check": check}
+    if check == "QUOTE_LOCATED" and reply["label"] in ("SUPPORTED", "CONTRADICTED"):
+        report["direction_check"] = check_directional_quote(claim, quote)
+    return report
+
+
+def check_directional_quote(claim, quote):
+    """Flag a study aim used as directional evidence. Never infer a paper verdict."""
+    trend = r"\b(?:increas\w*|decreas\w*|higher|lower|rose|fell|narrow\w*|widen\w*|reduc\w*|shrink\w*)\b"
+    if not re.search(trend, claim, re.I):
+        return "NOT_APPLICABLE"
+    aim = r"\b(?:explor\w*|investigat\w*|examin\w*|stud(?:y|ied))\s+(?:the\s+)?(?:effect|impact|influence)\b"
+    if re.search(aim, quote, re.I) and not re.search(trend, quote, re.I):
+        # A numerical comparison can express direction without a trend verb.
+        if not re.search(r"(?<!\w)\d+(?:\.\d+)?(?!\w)", quote):
+            return "STUDY_AIM_WITHOUT_DIRECTION"
+    return "REQUIRES_REVIEW"
 
 
 def compare(claim, doi, passages, generate):
