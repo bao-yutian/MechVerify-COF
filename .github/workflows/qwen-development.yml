@@ -1,0 +1,55 @@
+name: Qwen development benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['analysis/qwen_development.py', '.github/workflows/qwen-development.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r requirements-paper.txt
+      - run: python -u -m analysis.qwen_development prepare
+      - uses: actions/upload-artifact@v4
+        with: {name: inputs, path: results/qwen-development/}
+  inference:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    env: {OMP_NUM_THREADS: '4', HF_HUB_DISABLE_XET: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: inputs, path: results/qwen-development/}
+      - run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.57.3 accelerate==1.12.0
+      - run: python -u -m analysis.qwen_development run --shard ${{ matrix.shard }} --size 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: results/qwen-development/shard-*.json
+  report:
+    needs: inference
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {path: results/qwen-development/, merge-multiple: true}
+      - run: python -m analysis.qwen_development collect
+      - uses: actions/upload-artifact@v4
+        with: {name: paired-development-report, path: results/qwen-development/}
