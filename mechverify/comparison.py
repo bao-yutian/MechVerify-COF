@@ -41,6 +41,11 @@ in this order: {"quote": ..., "label": ..., "reason": ...}. No Markdown."""
 def judge_evidence_first(generate, claim, passage):
     """Single-passage prompt diagnostic; keep the model's verdict visible."""
     reply = generate(EVIDENCE_FIRST, json.dumps({"claim": claim, "passage": passage}, ensure_ascii=False))
+    return audit_directional_reply(claim, passage, reply)
+
+
+def audit_directional_reply(claim, passage, reply):
+    """Inspect an existing reply without running inference or overwriting the model label."""
     if not isinstance(reply, dict) or reply.get("label") not in LABELS:
         return {"model_reply": reply, "citation_check": "INVALID_OUTPUT"}
     quote = reply.get("quote")
@@ -53,7 +58,32 @@ def judge_evidence_first(generate, claim, passage):
     report = {"model_reply": reply, "citation_check": check}
     if check == "QUOTE_LOCATED" and reply["label"] in ("SUPPORTED", "CONTRADICTED"):
         report["direction_check"] = check_directional_quote(claim, quote)
+    # Check the supplied measurement even if Qwen miscapitalized its excerpt.
+    numeric = check_gap_measurement(claim, passage, reply["label"])
+    if numeric:
+        report["numeric_direction"] = numeric
     return report
+
+
+def check_gap_measurement(claim, passage, label):
+    """Compare nominal values only for a single, explicitly matched conversion."""
+    c = re.fullmatch(r"(?P<route>[\w-]+) conversion of (?P<material>[\w-]+) "
+                     r"(?P<trend>increased|decreased) its optical band gap\.?", claim, re.I)
+    if not c or label not in ("SUPPORTED", "CONTRADICTED"):
+        return None
+    value = r"(?:about )?(\d+(?:\.\d+)?) eV"
+    prefix = rf"After {re.escape(c['route'])} conversion of {re.escape(c['material'])} to [\w-]+, "
+    m = re.fullmatch(prefix + "the optical band gap changed from " + value + " to " + value + r"\.?",
+                     passage, re.I)
+    if not m:
+        return None
+    before, after = map(float, m.groups())
+    if before == after:
+        return None
+    increasing = after > before
+    expected = "SUPPORTED" if increasing == (c["trend"].lower() == "increased") else "CONTRADICTED"
+    return dict(before_eV=before, after_eV=after, nominal_direction="increase" if increasing else "decrease",
+                implied_label=expected, label_agrees=label == expected)
 
 
 def check_directional_quote(claim, quote):

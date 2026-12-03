@@ -1,0 +1,25 @@
+{
+  "workflow_run": 47008225235,
+  "job_id": 143918971992,
+  "claim": "Doebner conversion of 2TTN-COF2 increased its optical band gap.",
+  "packets": [
+    {
+      "name": "original_p1",
+      "passage": "While recent studies have explored COF isomerism by varying bidentate linkers to tune electronic properties, the impact of node isomerism remains largely unexplored. Here, we overcome these limitations using mechanochemistry to access COFs based on insoluble fused polycyclic heteroaromatic monomers. These COFs exhibit broad absorption across the visible spectrum with 3TTN COFs showing a red-shifted absorption compared to their 2TTN-counterparts. Microwave-assisted post-modification of COFs via the Doebner reaction converts imine into quinoline linkages, enhancing the chemical stability of the COF. We explore the effect of the node structure (2TTN vs. 3TTN) and the network connectivity (phenylenediamine, biphenylenediamine and biquinoline) on optical band-gaps of the COFs. All COFs have shown a marked increase in electrical conductivity, by 6 orders of magnitude, upon p-doping with iodine. Quinoline-linked COFs showed proton conductivity up to 1.2 × 10^-3 S cm^-1 at 60 °C and a relative humidity of 75%.",
+      "model_reply": {
+        "quote": "We explore the effect of the node structure (2TTN vs. 3TTN) and the network connectivity (phenylenediamine, biphenylenediamine and biquinoline) on optical band-gaps of the COFs.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gaps of the COFs were found to be increased due to the different node structures and network connectivities."
+      }
+    },
+    {
+      "name": "measurement_paraphrase",
+      "passage": "After Doebner conversion of 2TTN-COF2 to 2TTN-COF2-Q, the optical band gap changed from 2.07 eV to about 1.7 eV.",
+      "model_reply": {
+        "quote": "The optical band gap changed from 2.07 eV to about 1.7 eV.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gap decreased after the Doebner conversion."
+      }
+    }
+  ]
+}
