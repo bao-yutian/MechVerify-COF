@@ -1,0 +1,122 @@
+{
+  "run_id": 47164459318,
+  "frozen_input_run": 47009328120,
+  "packets_sha256": "8ce7b4bf9441312cad41cb5dc9b98318cec5492b1914dc766bc737985cae027f",
+  "scope": "provisional development, nonempty inputs only",
+  "counts": {
+    "n": 21,
+    "empty_packets": 15,
+    "sentence_id_resolved": 21,
+    "baseline_correct": 7,
+    "diagnostic_correct": 7,
+    "corrected": 0,
+    "regressed": 0
+  },
+  "cases": {
+    "P01-C01-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "Sentence p1-1 does not support the claim about solvent-free mechanochemical grinding."
+    },
+    "P03-C01-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-3",
+      "reason": "Sentence p1-3 introduces a new method called 'one-pot two-step mechanochemical cocrystal precursor synthetic strategy' for constructing 2D imine-COFs, while the claim mentions a different approach."
+    },
+    "P04-C01-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "The paper claims to have synthesized 16 flexible COFs in an hour, while the provided sentence states it is the first ambient mechanosynthesis of such structures."
+    },
+    "P05-C02-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p20-3",
+      "reason": "Sentence p20-3 contradicts the claim because it states that the band gap reduction occurred during the Doebner reaction, while the claim claims that the reduction happened after the post-synthetic conversion."
+    },
+    "P01-C01-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "Sentence p1-1 states that the COFs were synthesized via room-temperature solvent-free mechanochemical grinding, which contradicts the claim that Biswal added a liquid grinding aid."
+    },
+    "P03-C01-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-8",
+      "reason": "The paper states that this work significantly advances the concept of hydrogen-bond-regulated COF assembly and its mechanochemical method in the design and synthesis of 2D imine-COFs."
+    },
+    "P04-C01-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "Sentence p1-1 contradicts the claim by stating that there were 16 flexible COFs produced, not 15."
+    },
+    "P05-C02-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p20-3",
+      "reason": "The original claim states that the band gap of the COF was reduced by about 0.4 eV, but the provided information indicates a reduction of approximately 0.1 eV."
+    },
+    "P01-C01-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-5",
+      "reason": "Sentence p1-5 directly contradicts the claim by stating that the structures obtained seem to have a graphene-like layered morphology, which implies different porosities than those of the original COFs."
+    },
+    "P03-C01-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-3",
+      "reason": "The claim states 'Omitting the cocrystal preparation would give an identical defect density,' but the paper does not provide any information about omitting the cocrystal preparation and its effect on defect density."
+    },
+    "P04-C02-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "The claim states that the five-minute model NMR observation demonstrates complete framework formation within five minutes, but the paper does not provide any information about the time taken to form the COFs."
+    },
+    "P05-C02-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p8-4",
+      "reason": "Sentence p8-4 contradicts the claim because it states that increasing the milling frequency from 25 to 30 Hz improved the crystallinity and conversion, while the claim suggests that changing only the initial milling duration would reproduce the 0.4 eV optical-gap decrease."
+    },
+    "P01-C02-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-3",
+      "reason": "The claim states that TpPa-2 was resistant to treatment in 9 N aqueous NaOH, but the provided information does not support this. The text mentions that TpPa-2 has resistance in 9 N NaOH, which contradicts the claim."
+    },
+    "P03-C02-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-6",
+      "reason": "Sentence p1-6 directly contradicts the claim by stating 'Moreover, the protonation degree of TAPT amines, which tuned nucleophilic directionality, enabled the sequential progression of intra- and interlayer imine condensation reactions, inhibiting the formation of amorphous polymers.' This implies that protonation does not help control imine condensation sequence."
+    },
+    "P05-C01-S": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "The paper does not mention Gohari's work."
+    },
+    "P01-C02-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-3",
+      "reason": "This sentence directly contradicts the claim by stating that TpBD (MC) failed the 9 N NaOH stability treatment."
+    },
+    "P03-C02-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-6",
+      "reason": "Sentence p1-6 contradicts the claim because it states that protonation of TAPT amines inhibited the formation of amorphous polymers."
+    },
+    "P05-C01-C": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-1",
+      "reason": "Sentence p1-1 does not support the claim about excluding the 3TTN node."
+    },
+    "P01-C02-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-3",
+      "reason": "This sentence directly contradicts the claim by stating that these COFs are stable in boiling water, acid (9 N HCl), and base [TpBD (MC) in 3 N NaOH and TpPa-2 (MC) in 9 N NaOH], which implies they do not need to be tested."
+    },
+    "P03-C02-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p1-2",
+      "reason": "The original statement claims that the proposed TAPT mechanism is the only possible mechanism in every imine COF, but the paper does not explicitly state this."
+    },
+    "P05-C01-I": {
+      "label": "CONTRADICTED",
+      "sentence_id": "p11-1",
+      "reason": "Sentence p11-1 directly contradicts the claim by stating that no crystalline COFs formed under the given conditions."
+    }
+  }
+}
