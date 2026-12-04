@@ -1,0 +1,390 @@
+{
+  "version": "v4_qwen_extraction_plus_evidence_checker",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "created_at_utc": "2026-11-17T18:42:59.191410+00:00",
+  "status": "completed",
+  "warning": "Development-set diagnostic, not a held-out scientific benchmark. Source U is abstract-only. H-02 gold label is not independently confirmed. No claim structured annotations or gold labels used by the extractor/checker.",
+  "summary": {
+    "total_cases": 15,
+    "coverage": 0.8,
+    "correct_vs_provisional_gold_all_cases": 2,
+    "overall_provisional_accuracy": 0.1333,
+    "prediction_counts": {
+      "EXTRACTION_ERROR": 3,
+      "INSUFFICIENT": 12
+    },
+    "conditional_metrics_covered_only": {
+      "n": 12,
+      "accuracy": 0.1667,
+      "macro_f1": 0.0952,
+      "label_counts": {
+        "SUPPORTED": 5,
+        "CONTRADICTED": 5,
+        "INSUFFICIENT": 2
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 5
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 5
+        },
+        "INSUFFICIENT": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT": 2
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "count": 5
+        },
+        "CONTRADICTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "count": 5
+        },
+        "INSUFFICIENT": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "count": 2
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "H-01",
+      "claim": "For COF-1 milled at 25 Hz in the reported experiment, completion occurred in approximately 45 minutes.",
+      "gold_label": "SUPPORTED",
+      "predicted": "EXTRACTION_ERROR",
+      "reason": "Unrecognized context keys: frequency_effect_on_crystallinity, frequency_effect_on_reaction, fwhm_100_90min_deg, milling_completion_time_min",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanical_milling",
+        "property": "milling_completion_time_min",
+        "context": {
+          "frequency_effect_on_crystallinity": "no_significant_change",
+          "frequency_effect_on_reaction": "accelerated",
+          "fwhm_100_90min_deg": "null",
+          "milling_completion_time_min": 45,
+          "method": "ball_milling",
+          "time_points_min": "25 Hz"
+        },
+        "value": 45,
+        "unit": "min"
+      },
+      "raw_model_response": "{\"system\": \"mechanical_milling\",\n \"property\": \"milling_completion_time_min\",\n \"context\": {\n \"frequency_effect_on_crystallinity\": \"no_significant_change\",\n \"frequency_effect_on_reaction\": \"accelerated\",\n \"fwhm_100_90min_deg\": \"null\",\n \"milling_completion_time_min\": 45,\n \"method\": \"ball_milling\",\n \"time_points_min\": \"25 Hz\"\n },\n \"value\": 45,\n \"unit\": \"min\"}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "H-02",
+      "claim": "For COF-1 milled at 25 Hz in the reported experiment, completion occurred in approximately 5 minutes.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "EXTRACTION_ERROR",
+      "reason": "Unrecognized context keys: frequency_effect_on_crystallinity, frequency_effect_on_reaction, fwhm_100_90min_deg, milling_completion_time_min",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanical_milling",
+        "property": "milling_completion_time_min",
+        "context": {
+          "frequency_effect_on_crystallinity": "no_significant_change",
+          "frequency_effect_on_reaction": "accelerated",
+          "fwhm_100_90min_deg": "null",
+          "milling_completion_time_min": 5,
+          "method": "ball_milling",
+          "time_points_min": "25 Hz"
+        },
+        "value": 5,
+        "unit": "min"
+      },
+      "raw_model_response": "{\"system\": \"mechanical_milling\",\n \"property\": \"milling_completion_time_min\",\n \"context\": {\n   \"frequency_effect_on_crystallinity\": \"no_significant_change\",\n   \"frequency_effect_on_reaction\": \"accelerated\",\n   \"fwhm_100_90min_deg\": \"null\",\n   \"milling_completion_time_min\": 5,\n   \"method\": \"ball_milling\",\n   \"time_points_min\": \"25 Hz\"\n },\n \"value\": 5,\n \"unit\": \"min\"}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "H-03",
+      "claim": "In the authors' COF-1 ball-milling experiments spanning 5 to 30 Hz, increasing milling frequency accelerated reaction progress.",
+      "gold_label": "SUPPORTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "ball_milling",
+        "property": "frequency_effect_on_reaction",
+        "context": {
+          "duration_min": "5 to 30",
+          "frequency_hz": "15-30",
+          "frequency_range_hz": "15-30",
+          "method": "ball_milling",
+          "time_points_min": "5"
+        },
+        "value": "accelerated",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"ball_milling\", \"property\": \"frequency_effect_on_reaction\", \"context\": {\"duration_min\": \"5 to 30\", \"frequency_hz\": \"15-30\", \"frequency_range_hz\": \"15-30\", \"method\": \"ball_milling\", \"time_points_min\": \"5\"}, \"value\": \"accelerated\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "H-04",
+      "claim": "Across the reported 5 to 30 Hz ball-milling conditions for COF-1, increasing frequency significantly improved the crystallinity.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanical_milling",
+        "property": "frequency_effect_on_crystallinity",
+        "context": {
+          "duration_min": "5",
+          "frequency_hz": "15-30",
+          "frequency_range_hz": "15-30",
+          "method": "ball_milling",
+          "time_points_min": "5"
+        },
+        "value": 25,
+        "unit": "Hz"
+      },
+      "raw_model_response": "{\"system\": \"mechanical_milling\", \"property\": \"frequency_effect_on_crystallinity\", \"context\": {\"duration_min\": \"5\", \"frequency_hz\": \"15-30\", \"frequency_range_hz\": \"15-30\", \"method\": \"ball_milling\", \"time_points_min\": \"5\"}, \"value\": 25, \"unit\": \"Hz\"}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "H-05",
+      "claim": "At a previously untested frequency of 50 Hz, COF-1 reaches full conversion in 20 minutes.",
+      "gold_label": "INSUFFICIENT",
+      "predicted": "EXTRACTION_ERROR",
+      "reason": "Invalid or incomplete context entries.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanical_extrusion",
+        "property": "milling_completion_time_min",
+        "context": {
+          "frequency_effect_on_crystallinity": "no_significant_change",
+          "fwhm_100_90min_deg": "null",
+          "frequency_effect_on_reaction": "accelerated",
+          "milling_completion_time_min": 20,
+          "time_points_min": [
+            10,
+            20
+          ],
+          "method": "ball_milling",
+          "frequency_range_hz": "50-100"
+        },
+        "value": 20,
+        "unit": "min"
+      },
+      "raw_model_response": "{\"system\": \"mechanical_extrusion\",\n\"property\": \"milling_completion_time_min\",\n\"context\": {\n\"frequency_effect_on_crystallinity\": \"no_significant_change\",\n\"fwhm_100_90min_deg\": \"null\",\n\"frequency_effect_on_reaction\": \"accelerated\",\n\"milling_completion_time_min\": 20,\n\"time_points_min\": [10, 20],\n\"method\": \"ball_milling\",\n\"frequency_range_hz\": \"50-100\"},\n\"value\": 20,\n\"unit\": \"min\"}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "B-01",
+      "claim": "For DBrTP-TPB formed by milling its amorphous polymer precursor, raising frequency from 15 to 30 Hz improved crystallinity.",
+      "gold_label": "SUPPORTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanosynthesis",
+        "property": "crystallinity_2h_vs_1h",
+        "context": {
+          "duration_comparison_h": "2_vs_1",
+          "frequency_range_hz": "15-30"
+        },
+        "value": "lower_at_2h",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanosynthesis\", \"property\": \"crystallinity_2h_vs_1h\", \"context\": {\"duration_comparison_h\": \"2_vs_1\", \"frequency_range_hz\": \"15-30\"}, \"value\": \"lower_at_2h\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "B-02",
+      "claim": "For DBrTP-TPB formed by milling its amorphous polymer precursor, raising frequency from 15 to 30 Hz reduced crystallinity.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanosynthesis",
+        "property": "crystallinity_2h_vs_1h",
+        "context": {
+          "duration_comparison_h": "2_vs_1",
+          "frequency_range_hz": "15-30"
+        },
+        "value": -1,
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanosynthesis\", \"property\": \"crystallinity_2h_vs_1h\", \"context\": {\"duration_comparison_h\": \"2_vs_1\", \"frequency_range_hz\": \"15-30\"}, \"value\": -1, \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "B-03",
+      "claim": "In the reported COP-to-COF conversion of DBrTP-TPB, crystallinity was lower after 2 hours of milling than after 1 hour.",
+      "gold_label": "SUPPORTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "COP_to_COF",
+        "property": "crystallinity_2h_vs_1h",
+        "context": {
+          "duration_comparison_h": "2_vs_1",
+          "frequency_range_hz": "15-30"
+        },
+        "value": "lower",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"COP_to_COF\", \"property\": \"crystallinity_2h_vs_1h\", \"context\": {\"duration_comparison_h\": \"2_vs_1\", \"frequency_range_hz\": \"15-30\"}, \"value\": \"lower\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "B-04",
+      "claim": "For the tested TFPPy-PDA COP-to-COF milling route, the BET surface area was approximately 150 m2/g.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanical_exfoliation",
+        "property": "BET_surface_area",
+        "context": {
+          "duration_comparison_h": "2_vs_1",
+          "frequency_range_hz": "15-30"
+        },
+        "value": 150,
+        "unit": "m2/g"
+      },
+      "raw_model_response": "{\"system\": \"mechanical_exfoliation\", \"property\": \"BET_surface_area\", \"context\": {\"duration_comparison_h\": \"2_vs_1\", \"frequency_range_hz\": \"15-30\"}, \"value\": 150, \"unit\": \"m2/g\"}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "B-05",
+      "claim": "Increasing the milling frequency from 30 Hz to 60 Hz would further improve the crystallinity of DBrTP-TPB.",
+      "gold_label": "INSUFFICIENT",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanosynthesis",
+        "property": "crystallinity_2h_vs_1h",
+        "context": {
+          "duration_comparison_h": "2_vs_1",
+          "frequency_range_hz": "30-60"
+        },
+        "value": "lower_at_2h",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanosynthesis\", \"property\": \"crystallinity_2h_vs_1h\", \"context\": {\"duration_comparison_h\": \"2_vs_1\", \"frequency_range_hz\": \"30-60\"}, \"value\": \"lower_at_2h\", \"unit\": null}",
+      "correct_against_provisional_gold": true
+    },
+    {
+      "id": "U-01",
+      "claim": "In the mechanochemical model study measured by time-resolved proton NMR, imine exchange proceeded more slowly than direct condensation.",
+      "gold_label": "SUPPORTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanosynthesis",
+        "property": "exchange_rate_relative_to_condensation",
+        "context": {
+          "measurement": "time-resolved proton NMR",
+          "method": "mechanochemical model study",
+          "scope": "reported_imine_COFs"
+        },
+        "value": "slower",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanosynthesis\", \"property\": \"exchange_rate_relative_to_condensation\", \"context\": {\"measurement\": \"time-resolved proton NMR\", \"method\": \"mechanochemical model study\", \"scope\": \"reported_imine_COFs\"}, \"value\": \"slower\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "U-02",
+      "claim": "In the mechanochemical model study measured by time-resolved proton NMR, imine exchange proceeded faster than direct condensation.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanosynthesis",
+        "property": "exchange_rate_relative_to_condensation",
+        "context": {
+          "measurement": "time-resolved proton NMR",
+          "method": "mechanochemical model study"
+        },
+        "value": "faster",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanosynthesis\",\n\"property\": \"exchange_rate_relative_to_condensation\",\n\"context\": {\n\"measurement\": \"time-resolved proton NMR\",\n\"method\": \"mechanochemical model study\"\n},\n\"value\": \"faster\",\n\"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "U-03",
+      "claim": "For the reported COF products compared in the study, mechanochemical imine exchange produced higher BET surface areas than direct condensation.",
+      "gold_label": "SUPPORTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanochemical_imine_exchange",
+        "property": "BET_area_comparison",
+        "context": {
+          "measurement": "time_resolved_1H_NMR",
+          "method": "de_novo_mechanosynthesis",
+          "scope": "tested_conditions"
+        },
+        "value": "higher_for_exchange",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"mechanochemical_imine_exchange\", \"property\": \"BET_area_comparison\", \"context\": {\"measurement\": \"time_resolved_1H_NMR\", \"method\": \"de_novo_mechanosynthesis\", \"scope\": \"tested_conditions\"}, \"value\": \"higher_for_exchange\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "U-04",
+      "claim": "Under the tested mechanochemical conditions, the AIE-based COF was successfully made by direct imine condensation.",
+      "gold_label": "CONTRADICTED",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "de_novo_mechanosynthesis",
+        "property": "exchange_rate_relative_to_condensation",
+        "context": {
+          "method": "mechanochemical_direct_condensation",
+          "scope": "tested_conditions",
+          "measurement": "time_resolved_1H_NMR"
+        },
+        "value": "faster",
+        "unit": null
+      },
+      "raw_model_response": "{\"system\": \"de_novo_mechanosynthesis\", \"property\": \"exchange_rate_relative_to_condensation\", \"context\": {\"method\": \"mechanochemical_direct_condensation\", \"scope\": \"tested_conditions\", \"measurement\": \"time_resolved_1H_NMR\"}, \"value\": \"faster\", \"unit\": null}",
+      "correct_against_provisional_gold": false
+    },
+    {
+      "id": "U-05",
+      "claim": "At a specific ball-milling frequency of 60 Hz, imine exchange yields higher BET surface areas than direct condensation for every imine COF.",
+      "gold_label": "INSUFFICIENT",
+      "predicted": "INSUFFICIENT",
+      "reason": "No evidence for this system/property in the cited paper.",
+      "evidence_ids": [],
+      "extracted": {
+        "system": "mechanochemical_direct_condensation",
+        "property": "BET_area_comparison",
+        "context": {
+          "frequency_hz": 60
+        },
+        "value": "higher_for_exchange",
+        "unit": "null"
+      },
+      "raw_model_response": "{\"system\": \"mechanochemical_direct_condensation\", \"property\": \"BET_area_comparison\", \"context\": {\"frequency_hz\": 60}, \"value\": \"higher_for_exchange\", \"unit\": \"null\"}",
+      "correct_against_provisional_gold": true
+    }
+  ]
+}
