@@ -1,0 +1,40 @@
+[
+  {
+    "doi": "10.1039/C4CC03389B",
+    "url": "https://pubs.rsc.org/en/content/articlelanding/2014/cc/c4cc03389b",
+    "excerpt": "construction of crystalline COFs at a faster rate and in high yield, irrespective of their reactivity and solubility using the Liquid-Assisted Grinding (LAG) method.",
+    "cases": [
+      [
+        "H01",
+        "The reported products of liquid-assisted grinding were crystalline COFs."
+      ],
+      [
+        "H02",
+        "Doubling the grinding frequency doubled the yield of the crystalline COFs."
+      ],
+      [
+        "H03",
+        "The authors describe the products of their liquid-assisted grinding synthesis as exclusively amorphous."
+      ]
+    ]
+  },
+  {
+    "doi": "10.1002/anie.5966944",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.5966944",
+    "excerpt": "mechanochemical synthesis of flexible ionic COFs (ICOFs) at room temperature by using diol and LiBH4 (or NaBH4) as the starting materials.",
+    "cases": [
+      [
+        "H04",
+        "The reported mechanochemical preparation of these flexible ionic COFs required heating above room temperature."
+      ],
+      [
+        "H05",
+        "The reported mechanochemical synthesis of the flexible ionic COFs was carried out at room temperature."
+      ],
+      [
+        "H06",
+        "For these ionic COFs, replacing lithium borohydride with sodium borohydride increased crystallinity."
+      ]
+    ]
+  }
+]
