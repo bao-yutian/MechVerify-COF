@@ -1,0 +1,81 @@
+{
+  "commit": "77757fa4d1f245c073fabf296dc2b5aa969577a6",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "doi": "10.1002/anie.5966944",
+  "packet": {
+    "text": "mechanochemical synthesis of flexible ionic COFs (ICOFs) at room temperature by using diol and LiBH4 (or NaBH4) as the starting materials.",
+    "passage_id": "abstract-1",
+    "level": "ABSTRACT_ONLY",
+    "section": "Abstract (excerpt)",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.5966944"
+  },
+  "outputs": {
+    "H04": {
+      "A": {
+        "label": "CONTRADICTED",
+        "reason": "The paper does not mention any specific requirement for heating above room temperature in the mechanochemical preparation of flexible ionic COFs.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "CONTRADICTED",
+        "reason": "The paper explicitly states that the mechanochemical synthesis was performed at room temperature.",
+        "quote": null,
+        "passage_id": "abstract-1",
+        "passage": "mechanochemical synthesis of flexible ionic COFs (ICOFs) at room temperature by using diol and LiBH4 (or NaBH4) as the starting materials."
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      }
+    },
+    "H05": {
+      "A": {
+        "label": "CONTRADICTED",
+        "reason": "The paper does not provide any information about the temperature used in the mechanochemical synthesis.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "SUPPORTED",
+        "reason": "The claim is directly supported by the passage which states that the mechanochemical synthesis of flexible ionic COFs was carried out at room temperature.",
+        "quote": "",
+        "passage_id": "abstract-1"
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      }
+    },
+    "H06": {
+      "A": {
+        "label": "CONTRADICTED",
+        "reason": "The paper does not provide any information about the effect of replacing lithium borohydride with sodium borohydride on crystallinity.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "CONTRADICTED",
+        "reason": "The claim states that replacing lithium borohydride with sodium borohydride increased crystallinity, but the provided passage does not mention any change in crystallinity.",
+        "quote": null,
+        "passage_id": "abstract-1"
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      }
+    }
+  }
+}

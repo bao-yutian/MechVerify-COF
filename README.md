@@ -14,7 +14,7 @@ This opt-in command uses the reviewed Gohari Fig. 3 transcription and the Emmerl
 
 ## Current experiment
 
-The [development collection](data/benchmark_candidates.json) contains 36 candidates from five papers, with 12 provisional examples of each scientific label. Ten literature claims from the [original seed](data/cof_mechanosynthesis_benchmark_seed_v1.json) were checked and refined. Two additional reported BET measurements supply quantitative controls. Every constructed probe is marked. Independent domain review is pending. Short source anchors locate evidence; some need the surrounding sentence or table header to adjudicate the claim. Two additional DOIs are reserved before tuning. Their independent test cases and labels still need to be collected.
+The [development collection](data/benchmark_candidates.json) contains 36 candidates from five papers, with 12 provisional examples of each scientific label. Ten literature claims from the [original seed](data/cof_mechanosynthesis_benchmark_seed_v1.json) were checked and refined. Two additional reported BET measurements supply quantitative controls. Every constructed probe is marked. The [domain review worksheet](data/development_domain_review.csv) contains independent paper-level labels for R10 and R24. The remaining 34 await review. Short source anchors locate evidence; some need the surrounding sentence or table header to adjudicate the claim. Two additional DOIs were reserved before tuning. The [six-claim excerpt pilot](docs/reserved_excerpt_pilot.md) keeps predictions separate from independent annotation.
 
 The notebook ranks paragraphs against a claim using lexical overlap weighted by inverse document frequency. It displays abstract/body status or PDF page number and keeps the retrieved inputs for the paired experiment. PDF text and HTML are whitespace-normalized. A citation offset indexes the displayed passage. Image-only plots, scanned PDFs, equations and complex tables require separate inspection. A PDF page can itself be an abstract. Retrieval failure has its own status.
 
@@ -35,7 +35,7 @@ python -m unittest discover -s tests -v
 python -m analysis.development_controls
 ```
 
-See the [source review and technical report](analysis/paper_audit_review.md) and the [reproduced CPU controls](results/development_controls.json). The four-arm Colab run has no verified model results yet. The earlier 15 cases remain a historical development diagnostic. The current main tree has no raw V4 all-15 output.
+See the [source review and technical report](analysis/paper_audit_review.md) and the [reproduced CPU controls](results/development_controls.json). The [completed four-arm CPU run](docs/qwen_development_evaluation.md) covers 36 development cases. [Historical V4 responses](results/v4_all_15.json) preserve the original 15-case extraction diagnostic.
 
 ## V7 — Mechanochemistry Literature Scout (first milestone)
 
@@ -115,7 +115,7 @@ python -m mechverify evaluate --strategy llm --output results/llm_baseline.json
 
 ## V4 experimental hybrid: Qwen extraction + Python evidence checking
 
-**Status:** code committed, but the new Qwen GPU experiment has not yet been run or verified.
+The archived 15-case run recorded three extraction errors, twelve INSUFFICIENT predictions and two agreements with provisional labels.
 
 - Claim extractor: mechverify/v4_qwen.py calls local Hugging Face Qwen to parse ONLY the raw claim into a system, property, conditions, value and unit. No gold labels or manually structured claim fields are provided to the model.
 - Evidence checker: mechverify/v4_checker.py compares the extracted fields with curated source evidence, with explicit synthesis-route, frequency, material, property, scope, and unit matching.
@@ -171,7 +171,7 @@ Mechanical milling conditions do not map trivially to molecular forces; faster b
 2. **This is a pilot, not an independent benchmark.** There are only 15 cases from three papers. Claims are manually paraphrased. The third paper (`U`) has been checked against the **publisher abstract only**; its full text and SI require further review before publication-ready labels.
 3. **Insufficient evidence is not necessarily falsity.** A claim about an untested milling frequency could be true, but cannot be inferred from reported conditions.
 4. **No general claim that faster milling improves crystallinity.** Hamzehpoor et al. report faster reaction without a significant crystallinity change for COF-1 over their tested frequency range; Brown et al. report improved crystallinity for a *different* imine COF made from a COP precursor. These are different systems/routes.
-5. **No author-independent annotations yet.** Before research use, have at least one independent expert verify each label and its paper/SI locator, freeze document-level splits, and expand the dataset.
+5. **Independent annotation is incomplete.** Before research use, have at least one independent expert verify each label and its paper/SI locator, freeze document-level splits, and expand the dataset.
 6. **Structured claims are human annotations.** To make a complete Auditor, implement text-to-structured-claim extraction (LLM) and evaluate extraction errors separately, ideally with an independent retrieval stage and a tool-based numeric checker.
 
 ## Next experiments

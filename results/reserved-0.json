@@ -1,0 +1,80 @@
+{
+  "commit": "77757fa4d1f245c073fabf296dc2b5aa969577a6",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "doi": "10.1039/C4CC03389B",
+  "packet": {
+    "text": "construction of crystalline COFs at a faster rate and in high yield, irrespective of their reactivity and solubility using the Liquid-Assisted Grinding (LAG) method.",
+    "passage_id": "abstract-1",
+    "level": "ABSTRACT_ONLY",
+    "section": "Abstract (excerpt)",
+    "url": "https://pubs.rsc.org/en/content/articlelanding/2014/cc/c4cc03389b"
+  },
+  "outputs": {
+    "H01": {
+      "A": {
+        "label": "CONTRADICTED",
+        "reason": "The paper does not provide any information about the products being crystalline COFs.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "SUPPORTED",
+        "reason": "The abstract directly states that 'crystalline COFs' were produced using the LAG method.",
+        "quote": "construction of crystalline COFs at a faster rate and in high yield, irrespective of their reactivity and solubility using the Liquid-Assisted Grinding (LAG) method.",
+        "passage_id": "abstract-1"
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Unanchored extracted slot"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Unanchored extracted slot"
+      }
+    },
+    "H02": {
+      "A": {
+        "label": "SUPPORTED",
+        "reason": "The paper directly states in its abstract that 'the doubling of the grinding frequency resulted in an increase in the yield of the crystalline COFs.' This is a clear support for the claim.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "SUPPORTED",
+        "reason": "The claim is directly supported by the abstract which states that 'crystalline COFs were constructed at a faster rate and in high yield' using the LAG method.",
+        "quote": "construction of crystalline COFs at a faster rate and in high yield, irrespective of their reactivity and solubility using the Liquid-Assisted Grinding (LAG) method.",
+        "passage_id": "abstract-1"
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Unanchored extracted slot"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Unanchored extracted slot"
+      }
+    },
+    "H03": {
+      "A": {
+        "label": "CONTRADICTED",
+        "reason": "The paper does not provide specific information about whether the products were described as exclusively amorphous.",
+        "passage_id": null,
+        "quote": null
+      },
+      "B": {
+        "label": "CONTRADICTED",
+        "reason": "The claim states that the products are exclusively amorphous, but the abstract mentions 'irrespective of their reactivity and solubility' which implies some degree of crystallinity.",
+        "quote": null,
+        "passage_id": "abstract-1"
+      },
+      "C": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      },
+      "D": {
+        "label": "EXTRACTION_ERROR",
+        "reason": "Invalid evidence citation"
+      }
+    }
+  }
+}
