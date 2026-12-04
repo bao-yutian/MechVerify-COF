@@ -46,6 +46,24 @@ class PaperAuditTests(unittest.TestCase):
         self.assertEqual(out["B"]["label"], "EXTRACTION_ERROR")
         self.assertEqual(out["B"]["raw_model_response"], raw)
 
+    def test_result_subsection_retains_parent_and_stops_at_references(self):
+        html = b"<h2>Results</h2><h3>Optical properties</h3><p>Measured gap.</p><h2>References</h2><p>Other work.</p>"
+        rows = passages(html, "example")
+        self.assertEqual([(r["section"], r["text"]) for r in rows],
+                         [("Results > Optical properties", "Measured gap.")])
+
+    def test_additional_open_location(self):
+        def fetch(url):
+            if "api.openalex" in url:
+                work = {"display_name": "Paper", "locations": [
+                    {"is_oa": True, "landing_page_url": "https://archive.edu/full"}]}
+                return url, json.dumps(work).encode()
+            if url.endswith("/full"):
+                return url, b"<h2>Results</h2><p>Reported values.</p>"
+            raise OSError()
+        rows, _ = get_paper("10.1234/example", fetch)
+        self.assertEqual(rows[0]["url"], "https://archive.edu/full")
+
     def test_dead_link(self):
         def missing(url): raise OSError()
         rows,attempts=get_paper('10.1234/example',missing)

@@ -16,6 +16,10 @@ from .v7_scout import reconstruct_abstract, work_to_record
 LIMIT = 25 * 1024 * 1024
 
 
+# Versioned institutional deposit of the authors' preprint, distinct from the journal PDF.
+PREPRINT_PDFS = {"10.1016/j.chempr.2021.04.012": "https://bib-pubdb1.desy.de/record/450403/files/In_Situ_Monitoring_of_Mechanochemical_Covalent_Organic_Framework_Formation_Reveals_Templating_Effect_of_Liquid_Additive_v1.pdf?version=1"}
+
+
 def public_url(url):
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.port not in (None, 443):
@@ -57,16 +61,20 @@ def passages(raw, url):
         return []
     doc = html.fromstring(raw)
     out = []
-    section = ""
+    headings = {}
     for el in doc.xpath("//h1|//h2|//h3|//h4|//p"):
         if el.xpath("ancestor::nav|ancestor::aside|ancestor::footer|ancestor::header"):
             continue
         text = ' '.join(el.text_content().split())
         if el.tag != "p":
+            depth = int(el.tag[1])
+            headings = {k: v for k, v in headings.items() if k < depth}
+            headings[depth] = text
             section = text
             if re.fullmatch(r"(?:\d+[. ]*)?(?:References|Bibliography)", text, re.I):
                 break
             continue
+        section = " > ".join(headings.values())
         abstract = re.search(r"\babstract\b", section, re.I)
         body = re.search(r"\b(introduction|results|discussion|conclusions?|experimental|methods|synthesis|characteri[sz]ation)\b", section, re.I)
         if abstract or body:
@@ -129,7 +137,11 @@ def get_paper(source, fetch=download):
             _, raw = fetch(api + ("?"+urlencode({"api_key":key}) if key else ""))
             work = json.loads(raw)
             record = work_to_record(work) or {}
-            for loc in dict.fromkeys([record.get("oa_pdf_url"),record.get("oa_landing_url")]):
+            candidates = [record.get("oa_pdf_url"), record.get("oa_landing_url")]
+            for location in work.get("locations") or []:
+                if location and location.get("is_oa"):
+                    candidates.extend([location.get("pdf_url"), location.get("landing_page_url")])
+            for loc in dict.fromkeys(candidates):
                 if loc and loc != url:
                     rows = inspect(loc)
                     if any(p["level"] != "ABSTRACT_ONLY" for p in rows):
@@ -140,6 +152,11 @@ def get_paper(source, fetch=download):
                                         url, "ABSTRACT_ONLY", section="OpenAlex abstract"))
         except (ValueError,OSError) as exc:
             attempts.append(dict(url=api,error=type(exc).__name__))
+    mirror = PREPRINT_PDFS.get((identifier or "").lower())
+    if mirror:
+        rows = inspect(mirror)
+        if rows and all(row["level"] == "PDF_TEXT" for row in rows):
+            return [dict(row, version="preprint") for row in rows], attempts
     return abstracts, attempts
 
 
