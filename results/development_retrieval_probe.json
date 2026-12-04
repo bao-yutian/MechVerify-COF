@@ -1,0 +1,91 @@
+{
+  "run_id": 47401579406,
+  "papers": [
+    {
+      "doi": "10.1016/j.chempr.2021.04.012",
+      "attempts": [
+        {
+          "url": "https://doi.org/10.1016/j.chempr.2021.04.012",
+          "passages": 0
+        },
+        {
+          "url": "https://www.cell.com/article/S2451929421002138/pdf",
+          "error": "HTTPError"
+        },
+        {
+          "url": "https://doi.org/10.26434/chemrxiv.12988829",
+          "error": "HTTPError"
+        },
+        {
+          "url": "https://chemrxiv.org/ndownloader/files/24747860",
+          "error": "HTTPError"
+        },
+        {
+          "url": "https://doi.org/10.26434/chemrxiv.12988829.v1",
+          "error": "HTTPError"
+        },
+        {
+          "url": "https://bib-pubdb1.desy.de/record/450403",
+          "passages": 0
+        },
+        {
+          "url": "https://bib-pubdb1.desy.de/search?p=id:%22PUBDB-2020-04349%22",
+          "passages": 0
+        },
+        {
+          "url": "https://doi.org/10.3204/pubdb-2020-04349",
+          "passages": 0
+        },
+        {
+          "url": "https://bib-pubdb1.desy.de/record/450403/files/In_Situ_Monitoring_of_Mechanochemical_Covalent_Organic_Framework_Formation_Reveals_Templating_Effect_of_Liquid_Additive_v1.pdf?version=1",
+          "passages": 0
+        }
+      ],
+      "packets": {
+        "P02-C01-S": 0,
+        "P02-C01-C": 0,
+        "P02-C01-I": 0,
+        "P02-C02-S": 0,
+        "P02-C02-C": 0,
+        "P02-C02-I": 0,
+        "P02-T01-S": 0,
+        "P02-T01-C": 0,
+        "P02-T01-I": 0,
+        "P02-T02-S": 0,
+        "P02-T02-C": 0,
+        "P02-T02-I": 0
+      },
+      "sources": [],
+      "pages": []
+    },
+    {
+      "doi": "10.1039/D5GC01728A",
+      "attempts": [
+        {
+          "url": "https://doi.org/10.1039/D5GC01728A",
+          "error": "HTTPError"
+        },
+        {
+          "url": "https://escholarship.org/uc/item/5r78h6p9",
+          "error": "HTTPError"
+        }
+      ],
+      "packets": {
+        "P04-C01-S": 1,
+        "P04-C01-C": 1,
+        "P04-C01-I": 0,
+        "P04-C02-S": 0,
+        "P04-C02-C": 0,
+        "P04-C02-I": 1
+      },
+      "sources": [
+        [
+          "https://doi.org/10.1039/D5GC01728A",
+          "ABSTRACT_ONLY",
+          ""
+        ]
+      ],
+      "pages": []
+    }
+  ]
+}

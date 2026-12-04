@@ -1,0 +1,67 @@
+{
+  "source_run": 47401392421,
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "scope": "One-paper development control; four inputs, two claims. Numeric checks cover only matched figure transcriptions.",
+  "results": [
+    {
+      "claim": "Doebner conversion of 2TTN-COF2 increased its optical band gap.",
+      "source": "abstract",
+      "expected_packet_label": "INSUFFICIENT",
+      "model_reply": {
+        "quote": "We explore the effect of the node structure (2TTN vs. 3TTN) and the network connectivity (phenylenediamine, biphenylenediamine and biquinoline) on optical band-gaps of the COFs.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gaps were found to be increased when comparing 2TTN-COF2 to 3TTN-COF2."
+      },
+      "model_agrees": false,
+      "numeric_check": null
+    },
+    {
+      "claim": "Doebner conversion of 2TTN-COF2 increased its optical band gap.",
+      "source": "figure_3_transcription",
+      "expected_packet_label": "CONTRADICTED",
+      "model_reply": {
+        "quote": "The optical band gap changed from 2.07 eV to 1.71 eV.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gap decreased after the Doebner conversion."
+      },
+      "model_agrees": false,
+      "numeric_check": {
+        "before_eV": 2.07,
+        "after_eV": 1.71,
+        "nominal_direction": "decrease",
+        "implied_label": "CONTRADICTED",
+        "label_agrees": null
+      }
+    },
+    {
+      "claim": "Doebner conversion of 2TTN-COF2 decreased its optical band gap.",
+      "source": "abstract",
+      "expected_packet_label": "INSUFFICIENT",
+      "model_reply": {
+        "quote": "We explore the effect of the node structure (2TTN vs. 3TTN) and the network connectivity (phenylenediamine, biphenylenediamine and biquinoline) on optical band-gaps of the COFs.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gaps were studied for different node structures and network connectivities."
+      },
+      "model_agrees": false,
+      "numeric_check": null
+    },
+    {
+      "claim": "Doebner conversion of 2TTN-COF2 decreased its optical band gap.",
+      "source": "figure_3_transcription",
+      "expected_packet_label": "SUPPORTED",
+      "model_reply": {
+        "quote": "The optical band gap changed from 2.07 eV to 1.71 eV.",
+        "label": "SUPPORTED",
+        "reason": "The passage directly states that the optical band gap decreased after the Doebner conversion."
+      },
+      "model_agrees": true,
+      "numeric_check": {
+        "before_eV": 2.07,
+        "after_eV": 1.71,
+        "nominal_direction": "decrease",
+        "implied_label": "SUPPORTED",
+        "label_agrees": null
+      }
+    }
+  ]
+}

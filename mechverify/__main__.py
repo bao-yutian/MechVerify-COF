@@ -17,7 +17,14 @@ def main() -> None:
     run = sub.add_parser("evaluate", help="Run and score a specified evaluator")
     run.add_argument("--strategy", choices=["structured", "always-supported", "llm"], default="structured")
     run.add_argument("--output", default=None, help="Optional JSON result path")
+    measurement = sub.add_parser("measurement", help="Check a claim against a curated figure or table")
+    measurement.add_argument("doi")
+    measurement.add_argument("claim")
     args = parser.parse_args()
+    if args.command == "measurement":
+        from .measurements import audit_measurement
+        print(json.dumps(audit_measurement(args.doi, args.claim), indent=2, ensure_ascii=False))
+        return
     cases = load_json("cases.json")
     facts = load_json("evidence.json")
     if args.command == "inspect":

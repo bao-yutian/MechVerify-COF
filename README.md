@@ -2,6 +2,16 @@
 
 MechVerify checks individual scientific claims about COF mechanosynthesis against traceable paper evidence. The [paper audit notebook](https://colab.research.google.com/github/bao-yutian/MechVerify-COF/blob/main/notebooks/MechVerify_Paper_Audit.ipynb) accepts a DOI, an HTTPS article URL or a local PDF. Start with the retrieval cell to inspect the actual passages before loading Qwen. No Drive mount or automatic downloads of results.
 
+## Reviewed measurements on CPU
+
+```sh
+python -m mechverify measurement 10.1039/D5SC04390E "Doebner conversion of 2TTN-COF2 increased its optical band gap."
+```
+
+This opt-in command uses the reviewed Gohari Fig. 3 transcription and the Emmerling preprint Table 1 catalyst lookup, each restricted to its own DOI and claim format. The output identifies the evidence type. Unsupported formats return `NOT_IMPLEMENTED`. The frozen A–D comparison continues to use only its retrieved packets.
+
+[Reviewed optical-gap run](results/reviewed_gap_summary.json) · [DOI retrieval probe](results/development_retrieval_probe.json)
+
 ## Current experiment
 
 The [development collection](data/benchmark_candidates.json) contains 36 candidates from five papers, with 12 provisional examples of each scientific label. Ten literature claims from the [original seed](data/cof_mechanosynthesis_benchmark_seed_v1.json) were checked and refined. Two additional reported BET measurements supply quantitative controls. Every constructed probe is marked. Independent domain review is pending. Short source anchors locate evidence; some need the surrounding sentence or table header to adjudicate the claim. Two additional DOIs are reserved before tuning. Their independent test cases and labels still need to be collected.
