@@ -65,11 +65,11 @@ def audit_directional_reply(claim, passage, reply):
     return report
 
 
-def check_gap_measurement(claim, passage, label):
+def check_gap_measurement(claim, passage, label=None):
     """Compare nominal values only for a single, explicitly matched conversion."""
     c = re.fullmatch(r"(?P<route>[\w-]+) conversion of (?P<material>[\w-]+) "
                      r"(?P<trend>increased|decreased) its optical band gap\.?", claim, re.I)
-    if not c or label not in ("SUPPORTED", "CONTRADICTED"):
+    if not c or label not in (None, "SUPPORTED", "CONTRADICTED"):
         return None
     value = r"(?:about )?(\d+(?:\.\d+)?) eV"
     prefix = rf"After {re.escape(c['route'])} conversion of {re.escape(c['material'])} to [\w-]+, "
@@ -83,7 +83,7 @@ def check_gap_measurement(claim, passage, label):
     increasing = after > before
     expected = "SUPPORTED" if increasing == (c["trend"].lower() == "increased") else "CONTRADICTED"
     return dict(before_eV=before, after_eV=after, nominal_direction="increase" if increasing else "decrease",
-                implied_label=expected, label_agrees=label == expected)
+                implied_label=expected, label_agrees=None if label is None else label == expected)
 
 
 def check_directional_quote(claim, quote):
